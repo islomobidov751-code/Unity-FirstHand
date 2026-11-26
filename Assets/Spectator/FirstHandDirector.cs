@@ -41,31 +41,57 @@ namespace NorthStar
         public string CurrentCamera { get; private set; }
 
         readonly Dictionary<string, SpectatorFollowCamera> cams = new Dictionary<string, SpectatorFollowCamera>();
-        float lastSwitch = -999f, reestablishUntil = -1f;
+        float lastSwitch = -999f, reestablishUntil = -1f, nextRebind;
         Vector3 prevHead;
-        bool hasPrev;
+        bool hasPrev, warnedNoCameras, rebindRequested;
 
-        void Start()
+        void Start() { Rebind(); }
+
+        /// <summary>Finds the head, hands, dashboard and cameras again. References that were destroyed (a scene was
+        /// unloaded) read as null in Unity, so they are looked up again; live ones are kept.</summary>
+        public void Rebind()
         {
             if (hands == null) hands = FindAnyObjectByType<HandInteractionState>();
             if (dashboard == null) dashboard = FindAnyObjectByType<ControlRoomDashboard>();
             if (logger == null) logger = FindAnyObjectByType<FullTelemetryLogger>();
-            if (head == null) head = FindT("CenterEyeAnchor");
+            if (head == null) { head = FindT("CenterEyeAnchor"); hasPrev = false; }
             if (leftHand == null) leftHand = FindT("LeftHandAnchor");
             if (rightHand == null) rightHand = FindT("RightHandAnchor");
 
+            cams.Clear();
             GameObject root = GameObject.Find("SpectatorCameras");
             if (root != null)
                 foreach (SpectatorFollowCamera f in root.GetComponentsInChildren<SpectatorFollowCamera>(true)) cams[f.name] = f;
-            else Debug.LogWarning("FirstHandDirector: no 'SpectatorCameras' object. Run Tools > Spectator > Create FirstHand Cameras.");
+            else if (!warnedNoCameras)
+            {
+                warnedNoCameras = true;
+                Debug.LogWarning("FirstHandDirector: no 'SpectatorCameras' object. Run Tools > Spectator > Create FirstHand Cameras.");
+            }
         }
 
         void OnEnable() { SceneManager.sceneLoaded += OnSceneLoaded; }
         void OnDisable() { SceneManager.sceneLoaded -= OnSceneLoaded; }
-        void OnSceneLoaded(Scene s, LoadSceneMode m) { reestablishUntil = Time.time + reestablishSeconds; }
+        void OnSceneLoaded(Scene s, LoadSceneMode m)
+        {
+            reestablishUntil = Time.time + reestablishSeconds;
+            rebindRequested = true;   // rebind in Update: the new scene's objects have all woken up by then
+        }
+
+        bool Missing()
+        {
+            if (hands == null || dashboard == null || head == null || leftHand == null || rightHand == null) return true;
+            foreach (var kv in cams) if (kv.Value == null) return true;
+            return false;
+        }
 
         void Update()
         {
+            if ((rebindRequested || Missing()) && Time.unscaledTime >= nextRebind)
+            {
+                rebindRequested = false;
+                nextRebind = Time.unscaledTime + 1f;   // at most once a second while something is missing
+                Rebind();
+            }
             if (hands == null || dashboard == null) return;
             DetectTeleport();
 

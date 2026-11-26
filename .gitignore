@@ -90,3 +90,6 @@ __pycache__/
 *.pyc
 ai/session_*.csv
 AngleScout/*.csv
+
+# Secrets that must never be committed (the moderator key is read at runtime)
+mod_key.txt

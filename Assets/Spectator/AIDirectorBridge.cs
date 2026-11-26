@@ -45,8 +45,16 @@ namespace NorthStar
             Status = "AI off";
             try
             {
-                udp = new UdpClient(listenPort);
+                // this computer only: never listen on the network
+                udp = new UdpClient(new IPEndPoint(IPAddress.Loopback, listenPort));
                 udp.Client.Blocking = false;
+                // Windows: when Python is not running, each send makes the next receive fail with "connection reset".
+                // Switch that report off (SIO_UDP_CONNRESET), so a missing AI costs nothing.
+                if (Environment.OSVersion.Platform == PlatformID.Win32NT)
+                {
+                    try { udp.Client.IOControl(unchecked((int)0x9800000C), new byte[] { 0, 0, 0, 0 }, null); }
+                    catch (Exception) { }
+                }
             }
             catch (Exception e)
             {
@@ -116,7 +124,9 @@ namespace NorthStar
                 while (udp.Available > 0)
                 {
                     IPEndPoint ep = null;
-                    string s = Encoding.UTF8.GetString(udp.Receive(ref ep)).Trim();
+                    byte[] data = udp.Receive(ref ep);
+                    if (ep == null || !ep.Address.Equals(IPAddress.Loopback)) continue;   // only 127.0.0.1 may steer the cameras
+                    string s = Encoding.UTF8.GetString(data).Trim();
                     if (s.Length > 0 && s.Length < 64) { proposal = s; lastReply = Time.unscaledTime; }
                 }
             }

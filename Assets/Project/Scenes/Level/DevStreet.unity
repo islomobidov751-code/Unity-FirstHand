@@ -11321,7 +11321,7 @@ MonoBehaviour:
   dashboard: {fileID: 702909003}
   logger: {fileID: 702909005}
   port: 8080
-  allowLan: 1
+  allowLan: 0
   streamFps: 12
   jpegQuality: 70
   recordReplay: 1
@@ -11331,7 +11331,6 @@ MonoBehaviour:
   autoDelay: 4
   autoCooldown: 15
   flyPool: {fileID: 2005527830}
-  modKey: fh-mod-4821
   liveChat: 1
   autoMod: 1
   chatCooldown: 5
