@@ -2681,15 +2681,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1edb9b27db937b94bb9f857dd889aa89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mode: 1
+  mode: 5
   target: {fileID: 6039049}
   offsetFrame: {fileID: 0}
   yawOnlyFrame: 1
   offset: {x: 0, y: 0.2, z: -0.6}
   positionSmooth: 0.3
-  rotationSpeed: 1.5
+  rotationSpeed: 8
   orbitDegreesPerSecond: 8
-  pitchFollow: 1
+  pitchFollow: 0.5
+  pitchSource: {fileID: 0}
+  headPitchBlend: 0
 --- !u!20 &134005965
 Camera:
   m_ObjectHideFlags: 0
@@ -3175,6 +3177,8 @@ MonoBehaviour:
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
   pitchFollow: 1
+  pitchSource: {fileID: 0}
+  headPitchBlend: 0
 --- !u!20 &347722886
 Camera:
   m_ObjectHideFlags: 0
@@ -4179,6 +4183,8 @@ MonoBehaviour:
   rotationSpeed: 8
   orbitDegreesPerSecond: 8
   pitchFollow: 1
+  pitchSource: {fileID: 0}
+  headPitchBlend: 0
 --- !u!20 &412179637
 Camera:
   m_ObjectHideFlags: 0
@@ -9154,6 +9160,8 @@ MonoBehaviour:
   rotationSpeed: 2
   orbitDegreesPerSecond: 8
   pitchFollow: 1
+  pitchSource: {fileID: 0}
+  headPitchBlend: 0
 --- !u!20 &529530607
 Camera:
   m_ObjectHideFlags: 0
@@ -9990,6 +9998,8 @@ MonoBehaviour:
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
   pitchFollow: 1
+  pitchSource: {fileID: 0}
+  headPitchBlend: 0
 --- !u!20 &613608434
 Camera:
   m_ObjectHideFlags: 0
@@ -12965,6 +12975,8 @@ MonoBehaviour:
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
   pitchFollow: 1
+  pitchSource: {fileID: 0}
+  headPitchBlend: 0
 --- !u!20 &913590022
 Camera:
   m_ObjectHideFlags: 0
@@ -15059,6 +15071,8 @@ MonoBehaviour:
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
   pitchFollow: 1
+  pitchSource: {fileID: 0}
+  headPitchBlend: 0
 --- !u!20 &1170747160
 Camera:
   m_ObjectHideFlags: 0
@@ -17694,6 +17708,8 @@ MonoBehaviour:
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
   pitchFollow: 1
+  pitchSource: {fileID: 0}
+  headPitchBlend: 0
 --- !u!20 &1360014951
 Camera:
   m_ObjectHideFlags: 0
@@ -18795,6 +18811,8 @@ MonoBehaviour:
   rotationSpeed: 3
   orbitDegreesPerSecond: 8
   pitchFollow: 1
+  pitchSource: {fileID: 0}
+  headPitchBlend: 0
 --- !u!20 &1659790415
 Camera:
   m_ObjectHideFlags: 0
@@ -18900,6 +18918,8 @@ MonoBehaviour:
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
   pitchFollow: 1
+  pitchSource: {fileID: 6039049}
+  headPitchBlend: 0.4
 --- !u!20 &1665388412
 Camera:
   m_ObjectHideFlags: 0
@@ -19302,6 +19322,8 @@ MonoBehaviour:
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
   pitchFollow: 1
+  pitchSource: {fileID: 6039049}
+  headPitchBlend: 0.4
 --- !u!20 &1727125077
 Camera:
   m_ObjectHideFlags: 0
@@ -21428,6 +21450,8 @@ MonoBehaviour:
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
   pitchFollow: 1
+  pitchSource: {fileID: 6039049}
+  headPitchBlend: 0.4
 --- !u!20 &2032803276
 Camera:
   m_ObjectHideFlags: 0

@@ -29,6 +29,11 @@ namespace NorthStar
         [Tooltip("FollowHeadNoRoll only: 1 = looks up and down exactly like the head, 0 = ignores looking up and down")]
         [Range(0f, 1f)] public float pitchFollow = 1f;
 
+        [Tooltip("LookAtTarget modes: optional head. With Head Pitch Blend above 0, the camera also tilts up and down with this head (usually CenterEyeAnchor).")]
+        public Transform pitchSource;
+        [Tooltip("LookAtTarget modes: 0 = only aims at the target, 1 = up/down angle copies the head. Around 0.4 gives a natural mix.")]
+        [Range(0f, 1f)] public float headPitchBlend = 0f;
+
         Vector3 velocity;
         float orbitAngle;
 
@@ -65,6 +70,13 @@ namespace NorthStar
                 Vector3 dir = target.position - transform.position;
                 if (dir.sqrMagnitude < 0.0001f) return;
                 wantedRot = Quaternion.LookRotation(dir, Vector3.up);
+                if (pitchSource != null && headPitchBlend > 0f)
+                {
+                    Vector3 e = wantedRot.eulerAngles;
+                    float aimPitch = Mathf.DeltaAngle(0f, e.x);
+                    float headPitch = Mathf.DeltaAngle(0f, pitchSource.eulerAngles.x);
+                    wantedRot = Quaternion.Euler(Mathf.Clamp(Mathf.Lerp(aimPitch, headPitch, headPitchBlend), -80f, 80f), e.y, 0f);
+                }
             }
             transform.rotation = Quaternion.Slerp(transform.rotation, wantedRot, rotationSpeed * Time.deltaTime);
         }
