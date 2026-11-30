@@ -30,6 +30,14 @@ namespace NorthStar
         public bool AnyPoke;
         public int InteractorCount;
 
+        // The object the player is interacting with right now (used by ZoomDirector to zoom by object size)
+        [Tooltip("Keep the last object this long (seconds) after the hand lets go, so the zoom does not flicker")]
+        public float targetHoldSeconds = 0.6f;
+        public Transform TargetObject;     // null when nothing is selected
+        public float TargetSize;           // meters: the largest side of the object's bounding box (0 = none)
+        Transform sizedFor; float sizedValue, lastTargetTime;
+        static readonly Dictionary<Type, PropertyInfo[]> interactableProps = new Dictionary<Type, PropertyInfo[]>();
+
         public string LeftState { get { return Describe(LeftGrab, LeftPoke, LeftRay, LeftHover); } }
         public string RightState { get { return Describe(RightGrab, RightPoke, RightRay, RightHover); } }
 
@@ -121,6 +129,7 @@ namespace NorthStar
             bool unknownGrab = false, unknownPoke = false;
             bool leftSpec = false, rightSpec = false, anySpec = false;
             bool leftGroupSel = false, rightGroupSel = false, unknownGroupSel = false;
+            Transform best = null; int bestRank = 0;
 
             foreach (Probe p in probes)
             {
@@ -131,6 +140,12 @@ namespace NorthStar
 
                 bool select = s == "Select", hover = s == "Hover";
                 bool on = select || (p.kind == Kind.Poke && pokeUsesHover && hover);
+
+                if (select || (p.kind == Kind.Poke && hover))      // which object is it? (a selected one beats a hovered one)
+                {
+                    int rank = select ? 2 : 1;
+                    if (rank > bestRank) { Transform t = InteractableOf(p.mb); if (t != null) { best = t; bestRank = rank; } }
+                }
 
                 if (p.kind == Kind.Grab || p.kind == Kind.Poke)
                 {
@@ -163,6 +178,16 @@ namespace NorthStar
                 }
             }
 
+            if (best != null)
+            {
+                if (best != sizedFor) { sizedFor = best; sizedValue = SizeOf(best); }
+                TargetObject = best; TargetSize = sizedValue; lastTargetTime = Time.unscaledTime;
+            }
+            else if (TargetObject != null && Time.unscaledTime - lastTargetTime > targetHoldSeconds)
+            {
+                TargetObject = null; TargetSize = 0f; sizedFor = null;
+            }
+
             // Fallback: if a hand has no separate grab/poke interactors, treat its whole-hand "Select" as a grab (approximation)
             if (!leftSpec && leftGroupSel) LeftGrab = true;
             if (!rightSpec && rightGroupSel) RightGrab = true;
@@ -171,6 +196,48 @@ namespace NorthStar
             GrabbingHands = (LeftGrab ? 1 : 0) + (RightGrab ? 1 : 0);
             if (GrabbingHands == 0 && unknownGrab) GrabbingHands = 1;
             AnyPoke = LeftPoke || RightPoke || unknownPoke;
+        }
+
+        // The interactable an interactor is holding or pointing at (Interaction SDK: SelectedInteractable / Interactable), read by reflection
+        static Transform InteractableOf(MonoBehaviour mb)
+        {
+            Type t = mb.GetType();
+            PropertyInfo[] ps;
+            if (!interactableProps.TryGetValue(t, out ps))
+            {
+                var list = new List<PropertyInfo>();
+                foreach (string n in new[] { "SelectedInteractable", "Interactable" })
+                {
+                    PropertyInfo p = t.GetProperty(n, BindingFlags.Public | BindingFlags.Instance);
+                    if (p != null && p.GetIndexParameters().Length == 0) list.Add(p);
+                }
+                ps = list.ToArray();
+                interactableProps[t] = ps;
+            }
+            foreach (PropertyInfo p in ps)
+            {
+                try { Component c = p.GetValue(mb, null) as Component; if (c != null) return c.transform; }
+                catch (Exception) { }
+            }
+            return null;
+        }
+
+        // Largest side of the object's bounding box in meters (renderers first, colliders if there are none)
+        static float SizeOf(Transform t)
+        {
+            Bounds b = new Bounds(t.position, Vector3.zero);
+            bool has = false;
+            foreach (Renderer r in t.GetComponentsInChildren<Renderer>())
+            {
+                if (r is ParticleSystemRenderer || r is TrailRenderer || r is LineRenderer) continue;
+                if (!has) { b = r.bounds; has = true; } else b.Encapsulate(r.bounds);
+            }
+            if (!has)
+                foreach (Collider c in t.GetComponentsInChildren<Collider>())
+                {
+                    if (!has) { b = c.bounds; has = true; } else b.Encapsulate(c.bounds);
+                }
+            return has ? Mathf.Min(8f, Mathf.Max(b.size.x, Mathf.Max(b.size.y, b.size.z))) : 0f;
         }
 
         static string Describe(bool grab, bool poke, bool ray, bool hover)

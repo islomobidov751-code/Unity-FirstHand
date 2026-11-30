@@ -8,13 +8,14 @@ namespace NorthStar
     ///  - FollowTargetYaw: copies only the target's left/right direction (stabilized or horizon-stable first-person)
     ///  - Orbit:           slowly circles the target (keep Orbit Degrees Per Second low for viewer comfort)
     ///  - CopyTarget:      copies the target's exact position and rotation (raw first-person camera, kept under SpectatorCameras)
+    ///  - FollowHeadNoRoll: like FollowTargetYaw, but it also looks up and down with the head (pitch). Roll is removed, so the horizon stays level.
     ///  - Fixed:           does not move (wide establishing, or a raw first-person camera parented to the head)
     /// Offset is expressed in the Offset Frame's orientation (default: the target), relative to the target's position.
     /// Yaw Only Frame (default ON) ignores the frame's tilt, so a tilting head or boat doesn't swing the camera.
     /// </summary>
     public class SpectatorFollowCamera : MonoBehaviour
     {
-        public enum Mode { LookAtTarget, FollowTargetYaw, Fixed, Orbit, CopyTarget }
+        public enum Mode { LookAtTarget, FollowTargetYaw, Fixed, Orbit, CopyTarget, FollowHeadNoRoll }   // new modes go at the end so saved scenes keep their values
 
         public Mode mode = Mode.LookAtTarget;
         public Transform target;
@@ -25,6 +26,8 @@ namespace NorthStar
         public float positionSmooth = 0.25f;
         public float rotationSpeed = 6f;
         public float orbitDegreesPerSecond = 8f;
+        [Tooltip("FollowHeadNoRoll only: 1 = looks up and down exactly like the head, 0 = ignores looking up and down")]
+        [Range(0f, 1f)] public float pitchFollow = 1f;
 
         Vector3 velocity;
         float orbitAngle;
@@ -39,7 +42,7 @@ namespace NorthStar
             Quaternion targetYaw = Quaternion.Euler(0f, target.eulerAngles.y, 0f);
 
             Vector3 wanted;
-            if (mode == Mode.FollowTargetYaw)
+            if (mode == Mode.FollowTargetYaw || mode == Mode.FollowHeadNoRoll)
                 wanted = target.position + targetYaw * offset;
             else if (mode == Mode.Orbit)
             {
@@ -52,7 +55,12 @@ namespace NorthStar
             transform.position = Vector3.SmoothDamp(transform.position, wanted, ref velocity, positionSmooth);
 
             Quaternion wantedRot = targetYaw;
-            if (mode != Mode.FollowTargetYaw)
+            if (mode == Mode.FollowHeadNoRoll)
+            {
+                float pitch = Mathf.Clamp(Mathf.DeltaAngle(0f, target.eulerAngles.x) * pitchFollow, -80f, 80f);
+                wantedRot = Quaternion.Euler(pitch, target.eulerAngles.y, 0f);
+            }
+            else if (mode != Mode.FollowTargetYaw)
             {
                 Vector3 dir = target.position - transform.position;
                 if (dir.sqrMagnitude < 0.0001f) return;

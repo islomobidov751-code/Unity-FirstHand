@@ -947,6 +947,7 @@ MonoBehaviour:
   positionSmooth: 0.5
   rotationSpeed: 3
   orbitDegreesPerSecond: 8
+  pitchFollow: 1
 --- !u!20 &300728079
 Camera:
   m_ObjectHideFlags: 0
@@ -1734,6 +1735,7 @@ MonoBehaviour:
   positionSmooth: 0.25
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
+  pitchFollow: 1
 --- !u!20 &437942610
 Camera:
   m_ObjectHideFlags: 0
@@ -1904,6 +1906,7 @@ MonoBehaviour:
   positionSmooth: 0.25
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
+  pitchFollow: 1
 --- !u!20 &489305027
 Camera:
   m_ObjectHideFlags: 0
@@ -2266,6 +2269,9 @@ MonoBehaviour:
   GrabbingHands: 0
   AnyPoke: 0
   InteractorCount: 0
+  targetHoldSeconds: 0.6
+  TargetObject: {fileID: 0}
+  TargetSize: 0
 --- !u!4 &495315246
 Transform:
   m_ObjectHideFlags: 0
@@ -2294,6 +2300,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   logger: {fileID: 495315244}
+  hands: {fileID: 0}
+  zoomBySize: 1
+  smallSize: 0.2
+  bigSize: 1
+  tightFactor: 0.7
+  bigFactor: 1.25
   skipCameras:
   - WIDE_SCENE_FIXED
   - FREE_ORBIT
@@ -2301,7 +2313,6 @@ MonoBehaviour:
   - INTERACT_POKE
   wideEvents:
   - IDLE
-  tightFactor: 0.7
   wideFactor: 1.1
   seconds: 1.2
   holdBeforeZoom: 0.6
@@ -2352,7 +2363,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &515790550
 Transform:
   m_ObjectHideFlags: 0
@@ -2508,6 +2519,7 @@ MonoBehaviour:
   positionSmooth: 0.3
   rotationSpeed: 1.5
   orbitDegreesPerSecond: 8
+  pitchFollow: 1
 --- !u!20 &574378899
 Camera:
   m_ObjectHideFlags: 0
@@ -4038,14 +4050,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1edb9b27db937b94bb9f857dd889aa89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mode: 1
+  mode: 5
   target: {fileID: 1492062346}
   offsetFrame: {fileID: 0}
-  yawOnlyFrame: 1
+  yawOnlyFrame: 0
   offset: {x: 0, y: 0, z: 0}
   positionSmooth: 0.15
-  rotationSpeed: 3
+  rotationSpeed: 8
   orbitDegreesPerSecond: 8
+  pitchFollow: 1
 --- !u!20 &915852506
 Camera:
   m_ObjectHideFlags: 0
@@ -4271,6 +4284,7 @@ MonoBehaviour:
   positionSmooth: 0.25
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
+  pitchFollow: 1
 --- !u!20 &965366730
 Camera:
   m_ObjectHideFlags: 0
@@ -6194,7 +6208,19 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5837401244008966390, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 5837401244008966390, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 4483868980757940317, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 4483868980757940317, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8638068308730517252, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8638068308730517252, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 8638068308730517252, guid: 8372479531491f8469698c855eb6aa43, type: 3}
@@ -6206,7 +6232,19 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5638574818820193572, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 5638574818820193572, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 2412600607901146511, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 2412600607901146511, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 7539647208809792214, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 7539647208809792214, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 7539647208809792214, guid: 8372479531491f8469698c855eb6aa43, type: 3}
@@ -6218,7 +6256,19 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3656850423620934282, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3656850423620934282, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 6738727004293708321, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6738727004293708321, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 1467530028925019512, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 1467530028925019512, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 1467530028925019512, guid: 8372479531491f8469698c855eb6aa43, type: 3}
@@ -6230,6 +6280,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8787771577775584509, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8787771577775584509, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 1643555635750360150, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 1643555635750360150, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
@@ -6237,6 +6293,18 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 6851777598447717135, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6851777598447717135, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6851777598447717135, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 514777647001785280, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 514777647001785280, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 514777647001785280, guid: 8372479531491f8469698c855eb6aa43, type: 3}
@@ -6248,7 +6316,16 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3734976061023850883, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3734976061023850883, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 724168196676230081, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 724168196676230081, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 7293502318948793194, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 7293502318948793194, guid: 8372479531491f8469698c855eb6aa43, type: 3}
@@ -6260,10 +6337,28 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 514777646436445132, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 514777646436445132, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 514777646436445132, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 514777647012831590, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 514777647012831590, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 514777647012831590, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 514777647012831590, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 514777645661474457, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 514777645661474457, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 514777645661474457, guid: 8372479531491f8469698c855eb6aa43, type: 3}
@@ -6278,10 +6373,28 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8952542952892216718, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8952542952892216718, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8952542952892216718, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 6946572450232270762, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 6946572450232270762, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6946572450232270762, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6946572450232270762, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3944666754307948263, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3944666754307948263, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 3944666754307948263, guid: 8372479531491f8469698c855eb6aa43, type: 3}
@@ -6296,10 +6409,28 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7809140597914823839, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 7809140597914823839, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 7809140597914823839, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 6800209205034421264, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 6800209205034421264, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6800209205034421264, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6800209205034421264, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 4916932097562362041, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 4916932097562362041, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 4916932097562362041, guid: 8372479531491f8469698c855eb6aa43, type: 3}
@@ -6314,10 +6445,28 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3444736081544565068, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3444736081544565068, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3444736081544565068, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 8768132841300451136, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 8768132841300451136, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8768132841300451136, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8768132841300451136, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 5187964113492849516, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 5187964113492849516, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 5187964113492849516, guid: 8372479531491f8469698c855eb6aa43, type: 3}
@@ -6332,10 +6481,28 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5836550224144216669, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 5836550224144216669, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 5836550224144216669, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 3608977954801266298, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 3608977954801266298, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3608977954801266298, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3608977954801266298, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 2351704005312361445, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 2351704005312361445, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 2351704005312361445, guid: 8372479531491f8469698c855eb6aa43, type: 3}
@@ -6350,10 +6517,28 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5785368444478075628, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 5785368444478075628, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 5785368444478075628, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 236019553125625446, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 236019553125625446, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 236019553125625446, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 236019553125625446, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 4209120801963753255, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 4209120801963753255, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 4209120801963753255, guid: 8372479531491f8469698c855eb6aa43, type: 3}
@@ -6368,10 +6553,28 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3481143290706505700, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3481143290706505700, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3481143290706505700, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 8641426239197077688, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 8641426239197077688, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8641426239197077688, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8641426239197077688, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6493452929481023810, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6493452929481023810, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 6493452929481023810, guid: 8372479531491f8469698c855eb6aa43, type: 3}
@@ -6383,7 +6586,16 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5049003902619279844, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 5049003902619279844, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 2966412931862184271, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 2966412931862184271, guid: 8372479531491f8469698c855eb6aa43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 89191604221067924, guid: 8372479531491f8469698c855eb6aa43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 89191604221067924, guid: 8372479531491f8469698c855eb6aa43, type: 3}
@@ -8810,6 +9022,7 @@ MonoBehaviour:
   positionSmooth: 0.2
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
+  pitchFollow: 1
 --- !u!20 &1412686126
 Camera:
   m_ObjectHideFlags: 0
@@ -9622,6 +9835,7 @@ MonoBehaviour:
   positionSmooth: 0.25
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
+  pitchFollow: 1
 --- !u!20 &1448907403
 Camera:
   m_ObjectHideFlags: 0
@@ -14951,6 +15165,7 @@ MonoBehaviour:
   positionSmooth: 0.8
   rotationSpeed: 2
   orbitDegreesPerSecond: 8
+  pitchFollow: 1
 --- !u!20 &1565154093
 Camera:
   m_ObjectHideFlags: 0
@@ -15727,6 +15942,7 @@ MonoBehaviour:
   positionSmooth: 0.25
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
+  pitchFollow: 1
 --- !u!20 &1671131307
 Camera:
   m_ObjectHideFlags: 0
@@ -16061,6 +16277,7 @@ MonoBehaviour:
   positionSmooth: 0.25
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
+  pitchFollow: 1
 --- !u!20 &1773240450
 Camera:
   m_ObjectHideFlags: 0
@@ -16361,6 +16578,7 @@ MonoBehaviour:
   positionSmooth: 0.25
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
+  pitchFollow: 1
 --- !u!20 &1865436313
 Camera:
   m_ObjectHideFlags: 0
@@ -16974,6 +17192,7 @@ MonoBehaviour:
   positionSmooth: 0.25
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
+  pitchFollow: 1
 --- !u!20 &1926296054
 Camera:
   m_ObjectHideFlags: 0
@@ -75103,7 +75322,19 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4953847225865273302, guid: 71e0a4b56d9069b419af67fa5e403725, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 4953847225865273302, guid: 71e0a4b56d9069b419af67fa5e403725, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 3135881216657153917, guid: 71e0a4b56d9069b419af67fa5e403725, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3135881216657153917, guid: 71e0a4b56d9069b419af67fa5e403725, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8032995401552247599, guid: 71e0a4b56d9069b419af67fa5e403725, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 8032995401552247599, guid: 71e0a4b56d9069b419af67fa5e403725, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 8032995401552247599, guid: 71e0a4b56d9069b419af67fa5e403725, type: 3}

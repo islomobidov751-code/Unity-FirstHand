@@ -4,20 +4,37 @@ using UnityEngine;
 namespace NorthStar
 {
     /// <summary>
-    /// Rule-based auto zoom. Watches which camera is on air and the current game event, and eases that camera's
-    /// field of view in (poke = zoom in) or out (idle = a little wider). Put it on the ControlRoom object.
+    /// Auto zoom for the camera that is on air.
+    ///   Small object (a button, a coin, a key)  -> zoom IN
+    ///   Big object (a door, a machine, a table) -> zoom OUT
+    /// The size comes from HandInteractionState (the object the hand is touching or holding).
+    /// When no object is touched it falls back to the old event rules (poke = in, idle = a little wider).
+    /// Put it on the ControlRoom object. It eases the field of view of the on-air camera; the stream shows it too.
     /// </summary>
     public class ZoomDirector : MonoBehaviour
     {
         public FullTelemetryLogger logger;
+        public HandInteractionState hands;          // found by itself if empty
+
+        [Header("Zoom by object size")]
+        public bool zoomBySize = true;
+        [Tooltip("An object this small (meters, largest side) gets the full zoom IN")]
+        public float smallSize = 0.20f;
+        [Tooltip("An object this big (meters, largest side) gets the full zoom OUT")]
+        public float bigSize = 1.00f;
+        [Range(0.4f, 1f)] public float tightFactor = 0.60f;     // 0.60 = field of view becomes 60 percent (zoomed in)
+        [Range(1f, 1.6f)] public float bigFactor = 1.25f;       // 1.25 = field of view becomes 125 percent (zoomed out)
+
+        [Header("Fallback when nothing is touched")]
         [Tooltip("Camera object names that must never zoom")]
         public string[] skipCameras = { "WIDE_SCENE_FIXED", "FREE_ORBIT", "FREE_FLY" };
         [Tooltip("Events that zoom IN (name must match the Event column)")]
         public string[] tightEvents = { "INTERACT_POKE" };
         [Tooltip("Events that zoom OUT a little")]
         public string[] wideEvents = { "IDLE" };
-        [Range(0.4f, 1f)] public float tightFactor = 0.70f;   // 0.70 = field of view becomes 70 percent (zoomed in)
         [Range(1f, 1.4f)] public float wideFactor = 1.10f;
+
+        [Header("Timing")]
         public float seconds = 1.2f;            // time to ease to the new zoom
         public float holdBeforeZoom = 0.6f;     // no zoom right after a cut
 
@@ -48,9 +65,17 @@ namespace NorthStar
 
         static bool In(string[] list, string s) { foreach (var x in list) if (x == s) return true; return false; }
 
+        // Small object -> tightFactor, big object -> bigFactor, in between -> a smooth mix
+        float SizeFactor(float size)
+        {
+            float t = Mathf.InverseLerp(smallSize, Mathf.Max(smallSize + 0.01f, bigSize), size);
+            return Mathf.Lerp(tightFactor, bigFactor, Mathf.SmoothStep(0f, 1f, t));
+        }
+
         void LateUpdate()
         {
             if (logger == null) return;
+            if (hands == null) hands = FindAnyObjectByType<HandInteractionState>();
             string air = logger.activeCamera;
             if (string.IsNullOrEmpty(air)) return;
 
@@ -66,8 +91,16 @@ namespace NorthStar
             if (cur == null || In(skipCameras, curName)) return;
             if (Time.timeAsDouble - onAirSince < holdBeforeZoom) return;
 
-            string ev = CurrentEvent();
-            float factor = In(tightEvents, ev) ? tightFactor : In(wideEvents, ev) ? wideFactor : 1f;
+            float factor;
+            if (zoomBySize && hands != null && hands.TargetObject != null && hands.TargetSize > 0f)
+            {
+                factor = SizeFactor(hands.TargetSize);
+            }
+            else
+            {
+                string ev = CurrentEvent();
+                factor = In(tightEvents, ev) ? tightFactor : In(wideEvents, ev) ? wideFactor : 1f;
+            }
             cur.fieldOfView = Mathf.SmoothDamp(cur.fieldOfView, baseFov[curName] * factor, ref vel, seconds);
         }
     }
