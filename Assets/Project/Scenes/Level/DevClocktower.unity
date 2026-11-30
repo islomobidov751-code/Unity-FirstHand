@@ -2133,7 +2133,7 @@ MonoBehaviour:
   dashboard: {fileID: 495315242}
   logger: {fileID: 495315244}
   port: 8080
-  allowLan: 0
+  allowLan: 1
   streamFps: 12
   jpegQuality: 70
   recordReplay: 1
