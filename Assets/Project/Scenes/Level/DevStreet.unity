@@ -1405,6 +1405,10 @@ PrefabInstance:
       propertyPath: m_BackGroundColor.r
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1794595397435636728, guid: b5fe91d97e56f9a47a2b508246dc0712, type: 3}
+      propertyPath: _trackingOriginType
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1986355933365777223, guid: b5fe91d97e56f9a47a2b508246dc0712, type: 3}
       propertyPath: m_IsActive
       value: 0

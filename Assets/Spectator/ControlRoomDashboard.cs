@@ -32,6 +32,8 @@ namespace NorthStar
         public KeyCode fullscreenKey = KeyCode.F1;
         [Tooltip("The director writes a camera name here; used in AUTO mode.")]
         public string suggestedCamera = "";
+        [Tooltip("ON = the control room starts in AUTO mode, so the AI / FirstHand director picks the cameras without you pressing the MODE button. Clicking a camera still switches to MANUAL.")]
+        public bool startInAuto = true;
         [Tooltip("Optional: drag the 'SpectatorCameras' object here to add every camera under it as a view.")]
         public Transform autoCollectFrom;
         [Tooltip("Frame rate of the small thumbnails. The program output renders every frame. Lower = faster game.")]
@@ -45,49 +47,45 @@ namespace NorthStar
         string status = "Ready";
         Vector2 scroll;
 
-        // ---- used by VRAIDirectorLink (the VR AI Director desktop app). Normal play never touches these. ----
-        /// <summary>MANUAL = the selected camera stays on air; AUTO = follow suggestedCamera.</summary>
-        public bool Manual { get { return manual; } set { manual = value; } }
-        /// <summary>Draw only the program camera, full-screen and aspect-fit on black (no grid, panels or hotkeys),
-        /// and render only that camera (no thumbnails).</summary>
-        public bool ProgramOnly { get; set; }
-        public string LiveCameraName { get { return Current != null ? Current.name : ""; } }
-        public RenderTexture LiveTexture { get { return Current != null ? Current.rt : null; } }
-        /// <summary>Time.frameCount of the last frame the program camera rendered into LiveTexture (-1 = never).</summary>
-        public int LiveRenderFrame { get; private set; } = -1;
+        string ExportDir { get { return Path.Combine(Application.persistentDataPath, "Exports"); } }
+        View Current { get { return views.Count > 0 ? views[Mathf.Clamp(selected, 0, views.Count - 1)] : null; } }
+        static string Stamp() { return DateTime.Now.ToString("yyyyMMdd_HHmmss"); }
 
-        /// <summary>Puts the named camera on air. Returns false if there is no view with that name.</summary>
-        public bool SelectCamera(string cameraName)
+        // ---- used by VRAIDirectorLink (the VR AI Director app link) ----
+        /// <summary>true = the program camera fills the window on black and nothing else is drawn (the app captures this window).</summary>
+        public bool ProgramOnly { get; set; }
+        /// <summary>true = the camera is locked by hand; false = AUTO (the director or the AI picks the shot).</summary>
+        public bool Manual { get { return manual; } set { manual = value; } }
+        /// <summary>The texture of the camera that is on air.</summary>
+        public RenderTexture LiveTexture { get { return Current != null ? Current.rt : null; } }
+        /// <summary>Name of the camera that is on air.</summary>
+        public string LiveCameraName { get { return Current != null ? Current.name : ""; } }
+        /// <summary>Time.frameCount of the last frame rendered for the camera on air (-1 = never).</summary>
+        public int LiveRenderFrame { get; private set; } = -1;
+        /// <summary>Puts a camera on air by name (does nothing if there is no such camera).</summary>
+        public void SelectCamera(string cameraName)
         {
             int i = views.FindIndex(v => v.name == cameraName);
-            if (i < 0) return false;
-            selected = i;
-            return true;
+            if (i >= 0) selected = i;
         }
-
-        /// <summary>Recreates every view's RenderTexture at this size (the program image the app captures).</summary>
+        /// <summary>Changes the size of every camera's texture (the app streams the program at a fixed size).</summary>
         public void SetRenderSize(int width, int height)
         {
-            if (width == rtWidth && height == rtHeight) return;
             rtWidth = width; rtHeight = height;
             foreach (View v in views)
             {
-                if (v.camera == null || v.rt == null) continue;
+                if (v.camera == null || v.rt == null) continue;   // not created yet: Awake will use the new size
                 RenderTexture old = v.rt;
                 v.rt = new RenderTexture(rtWidth, rtHeight, 24);
                 v.camera.targetTexture = v.rt;
                 old.Release();
                 Destroy(old);
             }
-            LiveRenderFrame = -1;
         }
-
-        string ExportDir { get { return Path.Combine(Application.persistentDataPath, "Exports"); } }
-        View Current { get { return views.Count > 0 ? views[Mathf.Clamp(selected, 0, views.Count - 1)] : null; } }
-        static string Stamp() { return DateTime.Now.ToString("yyyyMMdd_HHmmss"); }
 
         void Awake()
         {
+            manual = !startInAuto;
             if (autoCollectFrom != null && views.Count == 0)
                 foreach (Camera c in autoCollectFrom.GetComponentsInChildren<Camera>(true))
                     views.Add(new View { name = c.name, camera = c });
@@ -128,7 +126,7 @@ namespace NorthStar
                 View v = views[i];
                 if (v.camera == null || v.rt == null) continue;
                 bool fullRate = i == selected || fullRateNames.Contains(v.name);
-                if (!fullRate && (ProgramOnly || now < nextRender[i])) continue;   // program-only: no thumbnails
+                if (!fullRate && now < nextRender[i]) continue;
                 nextRender[i] = now + 1f / Mathf.Max(1f, thumbnailFps);
                 v.camera.Render();
                 if (i == selected) LiveRenderFrame = Time.frameCount;
@@ -139,15 +137,6 @@ namespace NorthStar
 
         void OnGUI()
         {
-            if (ProgramOnly)   // the window the app captures: one shot, aspect-fit on black, nothing else
-            {
-                if (Event.current.type != EventType.Repaint) return;
-                Rect full = new Rect(0, 0, Screen.width, Screen.height);
-                GUI.DrawTexture(full, Texture2D.blackTexture, ScaleMode.StretchToFill, false);
-                if (Current != null && Current.rt != null) GUI.DrawTexture(full, Current.rt, ScaleMode.ScaleToFit, false);
-                return;
-            }
-
             Event e = Event.current;
             if (e.type == EventType.KeyDown)
             {
@@ -158,6 +147,12 @@ namespace NorthStar
             if (Current == null || Current.rt == null) return;
 
             float W = Screen.width, H = Screen.height;
+            if (ProgramOnly)
+            {
+                GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.blackTexture, ScaleMode.StretchToFill, false);
+                GUI.DrawTexture(new Rect(0, 0, W, H), Current.rt, ScaleMode.ScaleToFit, false);
+                return;
+            }
             if (fullscreen)
             {
                 GUI.DrawTexture(new Rect(0, 0, W, H), Current.rt, ScaleMode.ScaleToFit, false);
