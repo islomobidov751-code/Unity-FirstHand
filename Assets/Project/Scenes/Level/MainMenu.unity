@@ -321,6 +321,8 @@ MonoBehaviour:
   rotationSpeed: 8
   orbitDegreesPerSecond: 8
   pitchFollow: 1
+  pitchSource: {fileID: 0}
+  headPitchBlend: 0
 --- !u!20 &33211228
 Camera:
   m_ObjectHideFlags: 0
@@ -2013,7 +2015,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &274576390
 Transform:
   m_ObjectHideFlags: 0
@@ -2880,6 +2882,8 @@ MonoBehaviour:
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
   pitchFollow: 1
+  pitchSource: {fileID: 0}
+  headPitchBlend: 0
 --- !u!20 &498213860
 Camera:
   m_ObjectHideFlags: 0
@@ -7793,6 +7797,8 @@ MonoBehaviour:
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
   pitchFollow: 1
+  pitchSource: {fileID: 0}
+  headPitchBlend: 0
 --- !u!20 &1085004460
 Camera:
   m_ObjectHideFlags: 0
@@ -8252,6 +8258,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1794595397423947232, guid: b5fe91d97e56f9a47a2b508246dc0712, type: 3}
       propertyPath: m_BackGroundColor.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1794595397435636728, guid: b5fe91d97e56f9a47a2b508246dc0712, type: 3}
+      propertyPath: _trackingOriginType
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2431402321169773483, guid: b5fe91d97e56f9a47a2b508246dc0712, type: 3}
@@ -11333,6 +11343,8 @@ MonoBehaviour:
   rotationSpeed: 6
   orbitDegreesPerSecond: 8
   pitchFollow: 1
+  pitchSource: {fileID: 0}
+  headPitchBlend: 0
 --- !u!20 &1622298227
 Camera:
   m_ObjectHideFlags: 0
@@ -12880,7 +12892,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1887094572
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13649,6 +13661,8 @@ MonoBehaviour:
   rotationSpeed: 1.5
   orbitDegreesPerSecond: 8
   pitchFollow: 1
+  pitchSource: {fileID: 0}
+  headPitchBlend: 0
 --- !u!20 &2007854893
 Camera:
   m_ObjectHideFlags: 0
