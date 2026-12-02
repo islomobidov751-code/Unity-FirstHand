@@ -138,21 +138,20 @@ namespace NorthStar
         void OnGUI()
         {
             Event e = Event.current;
-            if (e.type == EventType.KeyDown)
+            if (e.type == EventType.KeyDown && !ProgramOnly)   // in the app, only the app picks cameras
             {
                 if (e.keyCode == fullscreenKey) { fullscreen = !fullscreen; e.Use(); }
                 int n = e.keyCode - KeyCode.Alpha1;
                 if (n >= 0 && n < 9 && n < views.Count) { Pick(n); e.Use(); }
             }
-            if (Current == null || Current.rt == null) return;
-
             float W = Screen.width, H = Screen.height;
             if (ProgramOnly)
             {
                 GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.blackTexture, ScaleMode.StretchToFill, false);
-                GUI.DrawTexture(new Rect(0, 0, W, H), Current.rt, ScaleMode.ScaleToFit, false);
+                if (LiveTexture != null) GUI.DrawTexture(new Rect(0, 0, W, H), LiveTexture, ScaleMode.ScaleToFit, false);
                 return;
             }
+            if (Current == null || Current.rt == null) return;
             if (fullscreen)
             {
                 GUI.DrawTexture(new Rect(0, 0, W, H), Current.rt, ScaleMode.ScaleToFit, false);

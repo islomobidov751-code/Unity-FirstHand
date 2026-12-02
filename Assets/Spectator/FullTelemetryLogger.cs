@@ -68,8 +68,9 @@ namespace NorthStar
                 if (root != null) watchedCameras = root.GetComponentsInChildren<Camera>(true);
             }
 
-            if (head == null) Debug.LogWarning("FullTelemetryLogger: head (CenterEyeAnchor) not found");
-            if (leftHand == null || rightHand == null) Debug.LogWarning("FullTelemetryLogger: hand anchors not found");
+            bool bound = SpectatorBootstrap.Instance != null;   // it finds the player again after every scene load
+            if (head == null && !bound) Debug.LogWarning("FullTelemetryLogger: head (CenterEyeAnchor) not found");
+            if ((leftHand == null || rightHand == null) && !bound) Debug.LogWarning("FullTelemetryLogger: hand anchors not found");
             if (hands == null) Debug.LogWarning("FullTelemetryLogger: no HandInteractionState in the scene (interaction columns will be empty)");
 
             BuildChannels();

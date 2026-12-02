@@ -46,7 +46,7 @@ namespace NorthStar
             {
                 var h = GameObject.Find(headName);
                 if (h != null) head = h.transform;
-                else Debug.LogWarning("ChatBoard: no object named " + headName + ". Drag the player's head into Head.");
+                else if (SpectatorBootstrap.Instance == null) Debug.LogWarning("ChatBoard: no object named " + headName + ". Drag the player's head into Head.");
             }
             if (server == null) server = FindFirstObjectByType<StreamServer>();
 

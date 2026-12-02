@@ -21,7 +21,7 @@ namespace NorthStar
     ///  - starts the dashboard in AUTO, so FirstHandDirector (or the Python AI) chooses the shot;
     ///  - hosts the app's control pipe: lock a shot, return to automatic, pick a style, change the timing; and sends
     ///    the live shot, scene and frame rate back;
-    ///  - builds the spectator cameras (SpectatorRuntimeRig) in scenes that do not have their own.
+    ///  - uses the persistent SpectatorSystem, and builds the cameras (SpectatorRuntimeRig) only if there is none.
     /// The pipe code (handshake, ReadLine, SameToken, one-thread serving on Windows) is the VR AI Director
     /// reference link (AutoDirector-link/VRAIDirectorLink.cs in the GameBuilder download).
     /// </summary>
@@ -121,7 +121,7 @@ namespace NorthStar
 
         private void Resolve()
         {
-            ControlRoomDashboard fromScene = null, ours = null;
+            ControlRoomDashboard fromScene = SpectatorBootstrap.Instance != null ? SpectatorBootstrap.Instance.Dashboard : null, ours = null;
             foreach (var d in FindObjectsByType<ControlRoomDashboard>(FindObjectsSortMode.None))
             {
                 if (d == null || !d.isActiveAndEnabled) continue;
@@ -221,7 +221,7 @@ namespace NorthStar
                 ProgramFps = ready ? Math.Round(_fps, 1) : 0,   // the program camera renders every frame
                 Width = tex != null ? tex.width : 0,
                 Height = tex != null ? tex.height : 0,
-                Warning = dash == null ? "Spectator cameras are not in this scene" : dash.Manual ? "Manual camera" : "",
+                Warning = dash == null ? "Spectator cameras are not in this scene" : _locked != null ? "Manual camera" : "",
                 ProgramWindowTitle = Application.productName,
             };
             var json = JsonUtility.ToJson(new TelemetryEnvelope { data = data });
@@ -235,7 +235,7 @@ namespace NorthStar
                 string line;
                 lock (_commandGate) { if (_commands.Count == 0) return; line = _commands.Dequeue(); }
                 Envelope command;
-                try { command = JsonUtility.FromJson<Envelope>(NullNumber.Replace(line, "\"number\":0")); }
+                try { command = JsonUtility.FromJson<Envelope>(NullNumber.Replace(line, "\"number\":-1")); }
                 catch (Exception) { continue; }   // malformed JSON
                 if (command == null || command.type != "command") continue;   // ping and unknown types
                 switch (command.kind)

@@ -29,8 +29,8 @@ namespace NorthStar
     public class FlyCameraPool : MonoBehaviour
     {
         [Range(1, 8)] public int slots = 3;
-        [Tooltip("Camera object to copy the render settings from (a fixed camera, such as WIDE_SCENE_FIXED)")]
-        public string templateName = "WIDE_SCENE_FIXED";
+        [Tooltip("Camera object to copy the render settings from (one of the five spectator cameras)")]
+        public string templateName = "OTS_HAND";
         public string anchorName = "CenterEyeAnchor";
         public int width = 640, height = 360;
         [Tooltip("A viewer who sends nothing for this long loses the camera")]
@@ -39,12 +39,20 @@ namespace NorthStar
         public readonly List<FlySlot> Slots = new List<FlySlot>();
         readonly object gate = new object();
 
+        Transform anchor;
+
+        /// <summary>The player's head changed (a level was loaded).</summary>
+        public void SetAnchor(Transform head)
+        {
+            anchor = head;
+            foreach (var s in Slots) if (s.fly != null) s.fly.anchor = head;
+        }
+
         void Start()
         {
-            Transform anchor = null;
             GameObject a = GameObject.Find(anchorName);
             if (a != null) anchor = a.transform;
-            else UnityEngine.Debug.LogWarning("FlyCameraPool: no object named " + anchorName + ". Fly cameras will start where the template camera is.");
+            else if (SpectatorBootstrap.Instance == null) UnityEngine.Debug.LogWarning("FlyCameraPool: no object named " + anchorName + ". Fly cameras will start where the template camera is.");
             GameObject template = GameObject.Find(templateName);
             if (template == null) UnityEngine.Debug.LogWarning("FlyCameraPool: no object named " + templateName + ". Using plain cameras.");
 

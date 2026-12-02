@@ -24,8 +24,8 @@ namespace NorthStar
         public string pokeCam = "OTS_CLOSE";
         public string oneHandCam = "OTS_HAND";
         public string twoHandCam = "CLOSE_BOTH_HANDS";
-        public string reestablishCam = "WIDE_FOLLOW";
-        public string altCam = "OTS_HAND_ALT";
+        public string reestablishCam = "TORSO_ANCHORED";
+        public string altCam = "OTS_HAND";
 
         [Header("Rules")]
         public float minShotSeconds = 2f;

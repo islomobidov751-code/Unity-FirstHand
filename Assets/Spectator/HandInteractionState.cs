@@ -50,6 +50,9 @@ namespace NorthStar
         int lastLoggedCount = -1;
         bool rescanRequested = true;
 
+        /// <summary>Looks for the interactors again (a new player rig has appeared).</summary>
+        public void RequestRescan() { rescanRequested = true; }
+
         void OnEnable() { SceneManager.sceneLoaded += OnSceneLoaded; }
         void OnDisable() { SceneManager.sceneLoaded -= OnSceneLoaded; }
         void OnSceneLoaded(Scene s, LoadSceneMode m) { rescanRequested = true; }

@@ -36,6 +36,10 @@ namespace NorthStar
 
         Vector3 velocity;
         float orbitAngle;
+        bool snap;
+
+        /// <summary>Jump straight to the target on the next frame (a new level), instead of flying across the map.</summary>
+        public void Snap() { snap = true; }
 
         void LateUpdate()
         {
@@ -57,7 +61,8 @@ namespace NorthStar
             else
                 wanted = target.position + frame * offset;
 
-            transform.position = Vector3.SmoothDamp(transform.position, wanted, ref velocity, positionSmooth);
+            if (snap) { transform.position = wanted; velocity = Vector3.zero; }
+            else transform.position = Vector3.SmoothDamp(transform.position, wanted, ref velocity, positionSmooth);
 
             Quaternion wantedRot = targetYaw;
             if (mode == Mode.FollowHeadNoRoll)
@@ -78,7 +83,8 @@ namespace NorthStar
                     wantedRot = Quaternion.Euler(Mathf.Clamp(Mathf.Lerp(aimPitch, headPitch, headPitchBlend), -80f, 80f), e.y, 0f);
                 }
             }
-            transform.rotation = Quaternion.Slerp(transform.rotation, wantedRot, rotationSpeed * Time.deltaTime);
+            transform.rotation = snap ? wantedRot : Quaternion.Slerp(transform.rotation, wantedRot, rotationSpeed * Time.deltaTime);
+            snap = false;
         }
     }
 }
