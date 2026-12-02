@@ -93,3 +93,6 @@ AngleScout/*.csv
 
 # Secrets that must never be committed (the moderator key is read at runtime)
 mod_key.txt
+
+# Session logs written by the game
+session_*.csv
