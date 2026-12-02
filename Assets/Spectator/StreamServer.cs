@@ -29,8 +29,9 @@ namespace NorthStar
         public ControlRoomDashboard dashboard;
         public FullTelemetryLogger logger;
         public int port = 8080;
-        [Tooltip("OFF = only this computer. ON = phones and other computers on the same network can watch.")]
-        public bool allowLan = false;
+        // LAN access is NOT a setting on purpose: a saved "on" in a scene would open the server to the whole network.
+        // Off = only this computer. It is on only when the game is started with the environment variable FIRSTHAND_ALLOW_LAN=1.
+        [NonSerialized] public bool allowLan;
         public float streamFps = 12f;
         [Range(10, 95)] public int jpegQuality = 70;
 
@@ -158,6 +159,7 @@ namespace NorthStar
                 Debug.Log("StreamServer: started by VR AI Director, so the web server is switched off.");
                 return;
             }
+            allowLan = Environment.GetEnvironmentVariable("FIRSTHAND_ALLOW_LAN") == "1";
             viewerPath = Path.Combine(Application.streamingAssetsPath, "viewer.html");
             moderatorPath = Path.Combine(Application.streamingAssetsPath, "moderator.html");
             LoadWords();
@@ -184,7 +186,7 @@ namespace NorthStar
             }
             catch (Exception e)
             {
-                Debug.LogWarning("StreamServer could not start (try allowLan = off, or another port): " + e.Message);
+                Debug.LogWarning("StreamServer could not start (unset FIRSTHAND_ALLOW_LAN, or try another port): " + e.Message);
             }
         }
 

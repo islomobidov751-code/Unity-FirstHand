@@ -10,18 +10,19 @@ namespace NorthStar
 {
     /// <summary>
     /// Starts the Python AI director (ai/director_server.py) by itself when you press Play, and stops it when you stop.
-    /// Nothing to add to a scene: it creates itself after the first scene loads. Put this file anywhere in Assets/Spectator.
+    /// EDITOR ONLY: in a built game this component is empty. It is part of the SpectatorSystem prefab, and creates itself
+    /// if that is missing.
     ///
     /// It does NOT start the AI when:
     ///   - the game was started by the VR AI Director app (environment variable VRAIDETECTOR_PIPE is set), because that app has its own director
     ///   - the environment variable FIRSTHAND_AI_AUTOSTART is set to 0
     ///   - a Python AI is already running (port 5005 is in use), for example one you started by hand
-    ///   - the folder "ai" with director_server.py is not found (next to the Assets folder, or next to the game's .exe)
+    ///   - the folder "ai" with director_server.py is not found (next to the Assets folder)
     /// If Python is missing, the game still runs: AIDirectorBridge falls back to the rule director.
     /// </summary>
     public class AIServerLauncher : MonoBehaviour
     {
-#if UNITY_EDITOR || UNITY_STANDALONE_WIN
+#if UNITY_EDITOR
         const int AiPort = 5005;                       // must match AIDirectorBridge.aiPort and director_server.py
         static readonly string[][] Launchers =         // tried in this order until one stays running
         {
@@ -38,16 +39,23 @@ namespace NorthStar
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void AutoCreate()
         {
-            if (instance != null) return;
-            if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("VRAIDETECTOR_PIPE"))) return;
-            if (Environment.GetEnvironmentVariable("FIRSTHAND_AI_AUTOSTART") == "0") return;
+            if (instance != null || !Allowed()) return;
             var go = new GameObject("AIServerLauncher");
             DontDestroyOnLoad(go);
-            instance = go.AddComponent<AIServerLauncher>();
+            go.AddComponent<AIServerLauncher>();
         }
+
+        static bool Allowed()
+        {
+            return string.IsNullOrEmpty(Environment.GetEnvironmentVariable("VRAIDETECTOR_PIPE"))
+                && Environment.GetEnvironmentVariable("FIRSTHAND_AI_AUTOSTART") != "0";
+        }
+
+        void Awake() { if (instance == null) instance = this; }
 
         void Start()
         {
+            if (instance != this || !Allowed()) return;   // only one launcher starts the AI
             string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "ai"));
             string script = Path.Combine(dir, "director_server.py");
             if (!File.Exists(script)) { Debug.Log("AIServerLauncher: no ai/director_server.py found at " + dir + ". The AI is not started."); return; }
