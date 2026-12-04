@@ -1600,7 +1600,7 @@ MonoBehaviour:
   oneHandCam: OTS_HAND
   twoHandCam: CLOSE_BOTH_HANDS
   reestablishCam: TORSO_ANCHORED
-  altCam: OTS_HAND
+  altCam: OTS_CLOSE
   minShotSeconds: 2
   reestablishSeconds: 10
   teleportJumpMeters: 0.75
@@ -1620,7 +1620,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dashboard: {fileID: 6456682274760788477}
   logger: {fileID: 4086216945547234307}
-  useAI: 1
+  useAI: 0
   aiHost: 127.0.0.1
   aiPort: 5005
   listenPort: 5006

@@ -22,7 +22,7 @@ namespace NorthStar
     {
         public ControlRoomDashboard dashboard;
         public FullTelemetryLogger logger;
-        public bool useAI = true;
+        public bool useAI = false;
         public string aiHost = "127.0.0.1";
         public int aiPort = 5005;        // Python listens here
         public int listenPort = 5006;    // Unity listens here

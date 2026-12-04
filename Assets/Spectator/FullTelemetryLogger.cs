@@ -34,6 +34,8 @@ namespace NorthStar
         [HideInInspector] public string activeCamera = "";
         [HideInInspector] public string mode = "";
         [HideInInspector] public string eventLabel = "";
+        /// <summary>Set by the dashboard outside the AI scenes: the Event column then reads IDLE whatever the director wrote.</summary>
+        [HideInInspector] public bool forceIdleEvent;
 
         public string[] Names { get; private set; } = new string[0];
         public string[] Values { get; private set; } = new string[0];
@@ -86,7 +88,7 @@ namespace NorthStar
             Add("FPS", () => F(Fps));
             Add("Scene", () => SceneManager.GetActiveScene().name);
             Add("Player", () => playerName);
-            Add("Event", () => eventLabel);
+            Add("Event", () => forceIdleEvent ? "IDLE" : eventLabel);
             Add("ActiveCamera", () => activeCamera);
             Add("Mode", () => mode);
 

@@ -5,11 +5,12 @@ using UnityEngine.SceneManagement;
 namespace NorthStar
 {
     /// <summary>
-    /// The report's rule-based director (Section 4), for FirstHand:
-    ///   REESTABLISH (teleport or scene load)  > GRAB_TWO_HAND > INTERACT_POKE > GRAB_ONE_HAND > IDLE
-    /// with a minimum shot time of 2 s (hysteresis). It writes the chosen camera into dashboard.suggestedCamera,
-    /// so the control room follows it while the dashboard is in AUTO mode (clicking a camera = MANUAL override).
-    /// It also points the hand cameras at whichever hand is active, and switches to an alternate side camera when
+    /// The report's rule-based director (Section 4), for FirstHand. The event and shot type come from
+    /// GameContextEvents (game context first, hand state as the fallback; see that file for the rule order),
+    /// with a minimum shot time of minShotSeconds (hysteresis). It writes the chosen camera into
+    /// dashboard.suggestedCamera, so the control room follows it while the dashboard is in AUTO mode
+    /// (clicking a camera = MANUAL override). Outside the dashboard's aiScenes it always picks idleCam.
+    /// It also points the hand cameras at whichever hand is active, and switches to altCam when
     /// the main over-the-shoulder camera is blocked (occlusion recovery).
     /// </summary>
     public class FirstHandDirector : MonoBehaviour
@@ -25,11 +26,13 @@ namespace NorthStar
         public string oneHandCam = "OTS_HAND";
         public string twoHandCam = "CLOSE_BOTH_HANDS";
         public string reestablishCam = "TORSO_ANCHORED";
-        public string altCam = "OTS_HAND";
+        public string altCam = "OTS_CLOSE";
 
-        [Header("Rules")]
+        [Header("Rules (timings of the context rules are on GameContextEvents)")]
+        public GameContextEvents context;
         public float minShotSeconds = 2f;
-        public float reestablishSeconds = 3f;
+        [Tooltip("How long the establishing shot holds after a teleport (copied into GameContextEvents.teleportHoldSeconds).")]
+        public float reestablishSeconds = 10f;
         public float teleportJumpMeters = 0.75f;
         public bool useOcclusionRecovery = true;
 
@@ -41,11 +44,16 @@ namespace NorthStar
         public string CurrentCamera { get; private set; }
 
         readonly Dictionary<string, SpectatorFollowCamera> cams = new Dictionary<string, SpectatorFollowCamera>();
-        float lastSwitch = -999f, reestablishUntil = -1f, nextRebind;
+        float lastSwitch = -999f, nextRebind;
         Vector3 prevHead;
         bool hasPrev, warnedNoCameras, rebindRequested;
 
-        void Start() { Rebind(); }
+        void Start()
+        {
+            if (context == null) context = GetComponent<GameContextEvents>();
+            if (context == null) context = gameObject.AddComponent<GameContextEvents>();
+            Rebind();
+        }
 
         /// <summary>Finds the head, hands, dashboard and cameras again. References that were destroyed (a scene was
         /// unloaded) read as null in Unity, so they are looked up again; live ones are kept.</summary>
@@ -73,7 +81,7 @@ namespace NorthStar
         void OnDisable() { SceneManager.sceneLoaded -= OnSceneLoaded; }
         void OnSceneLoaded(Scene s, LoadSceneMode m)
         {
-            reestablishUntil = Time.time + reestablishSeconds;
+            hasPrev = false;          // the scene moves the player: not a teleport (GameContextEvents shows CTX_SCENE_ENTER)
             rebindRequested = true;   // rebind in Update: the new scene's objects have all woken up by then
         }
 
@@ -93,13 +101,24 @@ namespace NorthStar
                 Rebind();
             }
             if (hands == null || dashboard == null) return;
+            if (context == null) return;
+            context.teleportHoldSeconds = reestablishSeconds;
             DetectTeleport();
 
-            string ev, cam;
+            // Outside the AI scenes: always the stabilized shot (the dashboard also forces it and logs IDLE)
+            if (!dashboard.AIActiveInScene)
+            {
+                CurrentEvent = "IDLE";
+                if (CurrentCamera != idleCam) { CurrentCamera = idleCam; lastSwitch = Time.time; }
+                dashboard.suggestedCamera = CurrentCamera;
+                if (logger != null) logger.eventLabel = CurrentEvent;
+                return;
+            }
+
             Transform active = null;
             int grabbing = hands.GrabbingHands;
             bool anyPoke = hands.AnyPoke;
-            bool reestablish = Time.time < reestablishUntil;
+            bool forceTeleport = false;
             bool leftOnly = hands.LeftGrab && !hands.RightGrab;
 
             switch (debugEvent)   // test overrides (None = use the real hand data)
@@ -107,22 +126,18 @@ namespace NorthStar
                 case DebugEvent.GRAB_ONE_HAND: grabbing = 1; break;
                 case DebugEvent.GRAB_TWO_HAND: grabbing = 2; break;
                 case DebugEvent.INTERACT_POKE: anyPoke = true; break;
-                case DebugEvent.REESTABLISH: reestablish = true; break;
+                case DebugEvent.REESTABLISH: forceTeleport = true; break;
             }
 
-            if (reestablish) { ev = "REESTABLISH"; cam = reestablishCam; }
-            else if (grabbing >= 2) { ev = "GRAB_TWO_HAND"; cam = twoHandCam; }
-            else if (anyPoke)
-            {
-                ev = "INTERACT_POKE"; cam = pokeCam;
+            GameContextEvents.Shot shot;
+            string ev = context.Evaluate(grabbing, anyPoke, hands.LeftRay || hands.RightRay, hands.TargetObject, forceTeleport, out shot);
+            string cam = CameraFor(shot);
+
+            // The hand the close cameras should follow
+            if (shot == GameContextEvents.Shot.Close && anyPoke)
                 active = (hands.LeftPoke && !hands.RightPoke) ? leftHand : rightHand;
-            }
-            else if (grabbing == 1)
-            {
-                ev = "GRAB_ONE_HAND"; cam = oneHandCam;
+            else if ((shot == GameContextEvents.Shot.Close || shot == GameContextEvents.Shot.Hand) && grabbing >= 1)
                 active = leftOnly ? leftHand : rightHand;
-            }
-            else { ev = "IDLE"; cam = idleCam; }
 
             // Aim the hand cameras at the active hand
             if (active != null) { Aim(pokeCam, active); Aim(oneHandCam, active); Aim(altCam, active); }
@@ -132,7 +147,7 @@ namespace NorthStar
                 cam = altCam;
 
             // Hysteresis: hold each shot for at least minShotSeconds (re-establish shots may interrupt)
-            bool bypass = ev == "REESTABLISH";
+            bool bypass = ev == "CTX_TELEPORT" || ev == "CTX_SCENE_ENTER";
             if (string.IsNullOrEmpty(CurrentCamera) || (cam != CurrentCamera && (bypass || Time.time - lastSwitch >= minShotSeconds)))
             {
                 CurrentCamera = cam;
@@ -147,9 +162,21 @@ namespace NorthStar
         {
             if (head == null) return;
             Vector3 p = head.position;
-            if (hasPrev && (p - prevHead).magnitude > teleportJumpMeters) reestablishUntil = Time.time + reestablishSeconds;
+            if (hasPrev && (p - prevHead).magnitude > teleportJumpMeters) context.NotifyTeleport();
             prevHead = p;
             hasPrev = true;
+        }
+
+        string CameraFor(GameContextEvents.Shot shot)
+        {
+            switch (shot)
+            {
+                case GameContextEvents.Shot.Wide: return reestablishCam;
+                case GameContextEvents.Shot.BothHands: return twoHandCam;
+                case GameContextEvents.Shot.Close: return pokeCam;
+                case GameContextEvents.Shot.Hand: return oneHandCam;
+                default: return idleCam;
+            }
         }
 
         void Aim(string camName, Transform hand)

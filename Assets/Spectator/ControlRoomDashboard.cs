@@ -32,6 +32,10 @@ namespace NorthStar
         public KeyCode fullscreenKey = KeyCode.F1;
         [Tooltip("The director writes a camera name here; used in AUTO mode.")]
         public string suggestedCamera = "";
+        [Tooltip("Scenes where AUTO mode follows the AI director (compared ignoring case). In every other scene AUTO uses 'fallbackCamera'.")]
+        public string[] aiScenes = { "DevClocktower", "DevStreet", "DevHaptics", "DevMixedReality" };
+        [Tooltip("Camera that AUTO mode shows in scenes that are not in 'aiScenes'.")]
+        public string fallbackCamera = "PLAYER_STABILIZED";
         [Tooltip("ON = the control room starts in AUTO mode, so the AI / FirstHand director picks the cameras without you pressing the MODE button. Clicking a camera still switches to MANUAL.")]
         public bool startInAuto = true;
         [Tooltip("Optional: drag the 'SpectatorCameras' object here to add every camera under it as a view.")]
@@ -102,17 +106,36 @@ namespace NorthStar
             }
         }
 
+        /// <summary>true = the active scene is one of 'aiScenes', so AUTO mode follows the AI director.</summary>
+        public bool AIActiveInScene
+        {
+            get
+            {
+                if (aiScenes == null) return false;
+                string scene = SceneManager.GetActiveScene().name;
+                foreach (string s in aiScenes)
+                    if (string.Equals(s, scene, StringComparison.OrdinalIgnoreCase)) return true;
+                return false;
+            }
+        }
+
         void Update()
         {
-            if (!manual && !string.IsNullOrEmpty(suggestedCamera))
+            bool aiActive = AIActiveInScene;
+            string autoCamera = aiActive ? suggestedCamera : fallbackCamera;
+            if (!manual && !string.IsNullOrEmpty(autoCamera))
             {
-                int i = views.FindIndex(v => v.name == suggestedCamera);
+                int i = views.FindIndex(v => v.name == autoCamera);
                 if (i >= 0) selected = i;
             }
-            if (logger != null && Current != null)
+            if (logger != null)
             {
-                logger.activeCamera = Current.name;
-                logger.mode = manual ? "MANUAL" : "AUTO";
+                logger.forceIdleEvent = !aiActive;
+                if (Current != null)
+                {
+                    logger.activeCamera = Current.name;
+                    logger.mode = manual ? "MANUAL" : "AUTO";
+                }
             }
         }
 
@@ -168,6 +191,7 @@ namespace NorthStar
             GUILayout.Label("CONTROL ROOM   Player: " + player + "   Scene: " + SceneManager.GetActiveScene().name +
                             "   FPS: " + fps + "   CSV logging: " + log + " (" + rows + " rows)   Output: " + Current.name);
             if (GUILayout.Button(manual ? "MODE: MANUAL" : "MODE: AUTO", GUILayout.Width(130))) manual = !manual;
+            if (!AIActiveInScene) GUILayout.Label("AI: OFF in this scene", GUILayout.Width(150));
             if (GUILayout.Button("Fullscreen output (F1)", GUILayout.Width(170))) fullscreen = true;
             GUILayout.EndHorizontal();
             GUILayout.EndArea();
