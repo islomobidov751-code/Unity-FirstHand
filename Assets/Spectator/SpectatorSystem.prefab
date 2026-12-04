@@ -1651,7 +1651,7 @@ MonoBehaviour:
   - FREE_ORBIT
   - FREE_FLY
   tightEvents:
-  - INTERACT_POKE
+  - CTX_PRESS
   wideEvents:
   - IDLE
   wideFactor: 1.1
