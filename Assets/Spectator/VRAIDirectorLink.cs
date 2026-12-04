@@ -51,7 +51,7 @@ namespace NorthStar
         {
             { "Wide", "TORSO_ANCHORED" },
             { "Follow", "PLAYER_STABILIZED" },
-            { "Orbit", "CLOSE_BOTH_HANDS" },
+            { "Orbit", "OTS_CLOSE" },
             { "CloseUp", "OTS_HAND" },
         };
 
@@ -60,9 +60,9 @@ namespace NorthStar
         {
             { "TORSO_ANCHORED", "Wide" },
             { "PLAYER_STABILIZED", "Follow" },
-            { "CLOSE_BOTH_HANDS", "Orbit" },
+            { "OTS_CLOSE", "Orbit" },
             { "OTS_HAND", "CloseUp" },
-            { "OTS_CLOSE", "CloseUp" },
+            { "CLOSE_BOTH_HANDS", "CloseUp" },
         };
 
         private const int ProgramWidth = 1280, ProgramHeight = 720;

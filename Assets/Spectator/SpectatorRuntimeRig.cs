@@ -88,7 +88,7 @@ namespace NorthStar
             dir.oneHandCam = "OTS_HAND";
             dir.twoHandCam = "CLOSE_BOTH_HANDS";
             dir.reestablishCam = "TORSO_ANCHORED";
-            dir.altCam = "OTS_HAND";
+            dir.altCam = "OTS_CLOSE";
             dir.reestablishSeconds = 10f;
 
             var bridge = room.AddComponent<AIDirectorBridge>();
@@ -97,6 +97,7 @@ namespace NorthStar
             var zoom = room.AddComponent<ZoomDirector>();
             zoom.logger = logger; zoom.hands = hands;
             zoom.tightFactor = 0.7f;
+            zoom.tightEvents = new[] { "CTX_PRESS" };
             return dash;
         }
 
