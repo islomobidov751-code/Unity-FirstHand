@@ -33,7 +33,7 @@ namespace NorthStar
         // Off = only this computer. It is on only when the game is started with the environment variable FIRSTHAND_ALLOW_LAN=1.
         [NonSerialized] public bool allowLan;
         public float streamFps = 12f;
-        [Range(10, 95)] public int jpegQuality = 70;
+        [Range(10, 95)] public int jpegQuality = 80;
 
         [Header("Replay (clips of what was on air)")]
         public bool recordReplay = true;

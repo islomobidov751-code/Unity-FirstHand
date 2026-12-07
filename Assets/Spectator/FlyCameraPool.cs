@@ -32,7 +32,7 @@ namespace NorthStar
         [Tooltip("Camera object to copy the render settings from (one of the five spectator cameras)")]
         public string templateName = "OTS_HAND";
         public string anchorName = "CenterEyeAnchor";
-        public int width = 640, height = 360;
+        public int width = 960, height = 540;
         [Tooltip("A viewer who sends nothing for this long loses the camera")]
         public float idleSeconds = 8f;
 

@@ -582,8 +582,8 @@ MonoBehaviour:
   slots: 3
   templateName: OTS_HAND
   anchorName: CenterEyeAnchor
-  width: 640
-  height: 360
+  width: 960
+  height: 540
   idleSeconds: 8
 --- !u!1 &1592392079076566809
 GameObject:
@@ -1569,8 +1569,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   logger: {fileID: 4086216945547234307}
   views: []
-  rtWidth: 640
-  rtHeight: 360
+  rtWidth: 1280
+  rtHeight: 720
   clipFps: 10
   fullscreenKey: 282
   suggestedCamera: 
@@ -1673,7 +1673,7 @@ MonoBehaviour:
   logger: {fileID: 4086216945547234307}
   port: 8080
   streamFps: 12
-  jpegQuality: 70
+  jpegQuality: 80
   recordReplay: 1
   replaySeconds: 12
   maxClips: 15

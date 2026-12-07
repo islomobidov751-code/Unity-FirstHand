@@ -7483,7 +7483,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 480772598634946995, guid: b5fe91d97e56f9a47a2b508246dc0712, type: 3}
       propertyPath: _seatedEyeHeight
-      value: 1.55
+      value: 1.53
       objectReference: {fileID: 0}
     - target: {fileID: 583424398208807412, guid: b5fe91d97e56f9a47a2b508246dc0712, type: 3}
       propertyPath: m_IsActive

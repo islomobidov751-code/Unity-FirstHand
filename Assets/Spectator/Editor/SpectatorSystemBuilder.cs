@@ -22,7 +22,7 @@ namespace NorthStar
             try
             {
                 root.AddComponent<SpectatorBootstrap>();
-                ControlRoomDashboard dash = SpectatorRuntimeRig.Populate(root.transform, 640, 360);
+                ControlRoomDashboard dash = SpectatorRuntimeRig.Populate(root.transform, 1280, 720);
                 GameObject room = dash.gameObject;
 
                 var flyGo = new GameObject("FlyPool");

@@ -269,7 +269,7 @@ MonoBehaviour:
   _rig: {fileID: 3721023636508949657}
   _locomotor: {fileID: 8056689299912913606}
   _averageEyeLevel: {fileID: 347097403885582199}
-  _seatedEyeHeight: 1.63
+  _seatedEyeHeight: 1.53
 --- !u!1 &1057178885568720503
 GameObject:
   m_ObjectHideFlags: 0

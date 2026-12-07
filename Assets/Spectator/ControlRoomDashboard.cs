@@ -27,7 +27,7 @@ namespace NorthStar
 
         public FullTelemetryLogger logger;
         public List<View> views = new List<View>();
-        public int rtWidth = 960, rtHeight = 540;
+        public int rtWidth = 1280, rtHeight = 720;
         public float clipFps = 10f;
         public KeyCode fullscreenKey = KeyCode.F1;
         [Tooltip("The director writes a camera name here; used in AUTO mode.")]
