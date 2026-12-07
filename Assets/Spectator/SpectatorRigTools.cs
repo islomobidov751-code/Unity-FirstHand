@@ -10,7 +10,7 @@ namespace NorthStar
     /// <summary>
     /// Menu items that repeat the same setup in every level (Tools > Spectator). Put this file in Assets/Scripts/Spectator/Editor.
     ///   1 Reduce To 5 Cameras      keeps 5 player cameras, moves the rest into an inactive UnusedCameras object
-    ///   2 Add Fly Pool And Zoom    adds the personal fly cameras and the auto zoom, and connects them to StreamServer
+    ///   2 Add Fly Pool And Zoom    adds the personal fly cameras and connects them to StreamServer (auto zoom is off: ZoomDirector is not added)
     ///   3 Check Rig                prints what is set up in the open scene
     ///   4 Add Chat Board           adds the floating chat board for the player and connects it to StreamServer
     /// They work on the open scenes and can be undone with Ctrl+Z.
@@ -76,14 +76,18 @@ namespace NorthStar
             Undo.RecordObject(server, "Connect fly pool");
             server.flyPool = pool;
 
+            // Auto zoom is off: ZoomDirector is not added, and an existing one is disabled so the cameras keep a fixed field of view.
             var zoom = server.GetComponent<ZoomDirector>();
-            if (zoom == null) zoom = Undo.AddComponent<ZoomDirector>(server.gameObject);
-            Undo.RecordObject(zoom, "Set zoom logger");
-            zoom.logger = server.logger;
+            if (zoom != null && zoom.enabled)
+            {
+                Undo.RecordObject(zoom, "Disable zoom");
+                zoom.enabled = false;
+                EditorUtility.SetDirty(zoom);
+            }
 
-            EditorUtility.SetDirty(server); EditorUtility.SetDirty(pool); EditorUtility.SetDirty(zoom);
+            EditorUtility.SetDirty(server); EditorUtility.SetDirty(pool);
             Dirty();
-            Debug.Log("Spectator: FlyPool connected to StreamServer, ZoomDirector added. Logger set: " + (zoom.logger != null));
+            Debug.Log("Spectator: FlyPool connected to StreamServer. Auto zoom is off (ZoomDirector not added" + (zoom != null ? ", existing one disabled" : "") + ").");
         }
 
         [MenuItem("Tools/Spectator/4 Add Chat Board")]

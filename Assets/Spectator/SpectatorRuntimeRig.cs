@@ -94,10 +94,7 @@ namespace NorthStar
             var bridge = room.AddComponent<AIDirectorBridge>();
             bridge.dashboard = dash; bridge.logger = logger;
 
-            var zoom = room.AddComponent<ZoomDirector>();
-            zoom.logger = logger; zoom.hands = hands;
-            zoom.tightFactor = 0.7f;
-            zoom.tightEvents = new[] { "CTX_PRESS" };
+            // ZoomDirector is not added: the cameras keep a fixed field of view.
             return dash;
         }
 
