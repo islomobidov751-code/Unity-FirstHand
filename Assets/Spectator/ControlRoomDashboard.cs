@@ -33,8 +33,8 @@ namespace NorthStar
         [Tooltip("The director writes a camera name here; used in AUTO mode.")]
         public string suggestedCamera = "";
         [Tooltip("Scenes where AUTO mode follows the AI director (compared ignoring case). In every other scene AUTO uses 'fallbackCamera'.")]
-        public string[] aiScenes = { "DevClocktower", "DevStreet", "DevHaptics", "DevMixedReality" };
-        [Tooltip("Camera that AUTO mode shows in scenes that are not in 'aiScenes'.")]
+        public string[] aiSceneNames = { "ClockTower", "DevClocktower", "Street", "DevStreet", "MRPortals", "DevMixedReality", "MountainPeak", "DevHaptics" };
+        [Tooltip("Camera that AUTO mode shows in scenes that are not in 'aiSceneNames'.")]
         public string fallbackCamera = "PLAYER_STABILIZED";
         [Tooltip("ON = the control room starts in AUTO mode, so the AI / FirstHand director picks the cameras without you pressing the MODE button. Clicking a camera still switches to MANUAL.")]
         public bool startInAuto = true;
@@ -89,6 +89,7 @@ namespace NorthStar
 
         void Awake()
         {
+            Debug.Log("[ControlRoomDashboard] aiSceneNames in use: " + (aiSceneNames != null ? string.Join(", ", aiSceneNames) : "(none)"));
             manual = !startInAuto;
             if (autoCollectFrom != null && views.Count == 0)
                 foreach (Camera c in autoCollectFrom.GetComponentsInChildren<Camera>(true))
@@ -106,14 +107,14 @@ namespace NorthStar
             }
         }
 
-        /// <summary>true = the active scene is one of 'aiScenes', so AUTO mode follows the AI director.</summary>
+        /// <summary>true = the active scene is one of 'aiSceneNames', so AUTO mode follows the AI director.</summary>
         public bool AIActiveInScene
         {
             get
             {
-                if (aiScenes == null) return false;
+                if (aiSceneNames == null) return false;
                 string scene = SceneManager.GetActiveScene().name;
-                foreach (string s in aiScenes)
+                foreach (string s in aiSceneNames)
                     if (string.Equals(s, scene, StringComparison.OrdinalIgnoreCase)) return true;
                 return false;
             }

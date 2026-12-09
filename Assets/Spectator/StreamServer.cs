@@ -155,9 +155,8 @@ namespace NorthStar
             clock.Start();
             if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("VRAIDETECTOR_PIPE")))
             {
-                // started by the VR AI Director app: no web server at all, so no viewer chat, replay, fly cameras or moderator page can reach the player
-                Debug.Log("StreamServer: started by VR AI Director, so the web server is switched off.");
-                return;
+                // started by the VR AI Director app: the web server runs exactly as in a direct launch
+                Debug.Log("StreamServer: started by VR AI Director; the web viewer started with full controls.");
             }
             allowLan = Environment.GetEnvironmentVariable("FIRSTHAND_ALLOW_LAN") == "1";
             viewerPath = Path.Combine(Application.streamingAssetsPath, "viewer.html");

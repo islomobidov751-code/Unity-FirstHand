@@ -50,12 +50,7 @@ namespace NorthStar
             baseOffsets = new Vector3[cams.Length];
             for (int i = 0; i < cams.Length; i++) baseOffsets[i] = cams[i].offset;
 
-            // Started by the VR AI Director app: nothing from viewers may reach the player.
-            if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("VRAIDETECTOR_PIPE")))
-            {
-                foreach (var b in GetComponentsInChildren<ChatBoard>(true)) b.gameObject.SetActive(false);
-                foreach (var p in GetComponentsInChildren<FlyCameraPool>(true)) p.gameObject.SetActive(false);
-            }
+            // Started by the VR AI Director app or directly: the chat board and fly cameras stay on in both cases.
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 

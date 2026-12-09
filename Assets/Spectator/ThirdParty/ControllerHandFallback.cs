@@ -102,6 +102,22 @@ namespace NorthStar
         // Several menu and gameplay input sources can represent the same hand.
         private static readonly int[] s_synthesizing = new int[2];
 
+        // Which TryGetController branch this hand uses is logged whenever it changes.
+        private string m_lastBranch;
+
+        // Latest pose source per hand, read by FrameDiagnostics: "m_controller data", "OVRInput" or "XR InputDevices"
+        // while a controller pose is synthesized, otherwise "hand tracking", "optical, not tracked" or "none".
+        private static readonly string[] s_poseSource = { "none", "none" };
+        public static string PoseSource(Handedness hand) => s_poseSource[(int)hand];
+
+        private void LogBranchChange(string branch)
+        {
+            s_poseSource[(int)m_handedness] = branch;
+            if (branch == m_lastBranch) return;
+            m_lastBranch = branch;
+            Debug.Log($"[ControllerHandFallback] {m_handedness} hand pose source: {branch} (on {name}, Time.time {Time.time:F2}).");
+        }
+
         private Handedness m_handedness;
 
         private FromOVRControllerDataSource m_controller;
@@ -204,6 +220,7 @@ namespace NorthStar
             {
                 BuildHand(data, in state, m_handedness);
             }
+            else s_poseSource[(int)m_handedness] = hasTrackedHand ? "hand tracking" : optical ? "optical, not tracked" : "none";
             if (synthesizing != m_wasSynthesizing)
             {
                 s_synthesizing[(int)m_handedness] += synthesizing ? 1 : -1;
@@ -306,6 +323,7 @@ namespace NorthStar
                     state.ThumbTouch = data.Input.PrimaryTouch || data.Input.SecondaryTouch || data.Input.Primary2DAxisTouch || data.Input.Thumbrest;
                     state.IndexTouch = data.Input.TriggerButton || data.Input.Trigger > 0.05f;
                     state.IsDominant = data.IsDominantHand;
+                    LogBranchChange("m_controller data");
                     return true;
                 }
             }
@@ -322,6 +340,16 @@ namespace NorthStar
                 return false;
             }
             state.Pose = new Pose(position, rotation);
+            var touch = TouchController(m_handedness);
+            if (HasTrackedTouch(touch))
+            {
+                state.Pose = new Pose(OVRInput.GetLocalControllerPosition(touch), OVRInput.GetLocalControllerRotation(touch));
+                LogBranchChange("OVRInput");
+            }
+            else
+            {
+                LogBranchChange("XR InputDevices");
+            }
             state.PointerPose = state.Pose;
             device.TryGetFeatureValue(CommonUsages.grip, out state.Grip);
             device.TryGetFeatureValue(CommonUsages.trigger, out state.Trigger);

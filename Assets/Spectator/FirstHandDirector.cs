@@ -9,7 +9,7 @@ namespace NorthStar
     /// GameContextEvents (game context first, hand state as the fallback; see that file for the rule order),
     /// with a minimum shot time of minShotSeconds (hysteresis). It writes the chosen camera into
     /// dashboard.suggestedCamera, so the control room follows it while the dashboard is in AUTO mode
-    /// (clicking a camera = MANUAL override). Outside the dashboard's aiScenes it always picks idleCam.
+    /// (clicking a camera = MANUAL override). Outside the dashboard's aiSceneNames it always picks idleCam.
     /// It also points the hand cameras at whichever hand is active, and switches to altCam when
     /// the main over-the-shoulder camera is blocked (occlusion recovery).
     /// </summary>
